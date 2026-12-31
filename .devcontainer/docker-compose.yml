@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  devcontainer:
+    build: 
+      context: ..
+      dockerfile: ./.devcontainer/Dockerfile
+
+    volumes:
+      - ../:/workspaces/content:cached     
+      - dev-home:/home/developer
+      - ./extensions/continue.dev.config.yaml:/tmp/continue-config.yaml
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    command: sleep infinity
+
+  ruff:
+    image: ghcr.io/astral-sh/ruff:0.8.1-alpine
+    command: sleep infinity
+    volumes: 
+    - ../:/workspaces/content
+
+volumes: 
+ dev-home:

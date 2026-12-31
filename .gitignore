@@ -1,0 +1,87 @@
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Packaging / build output
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Test, coverage and type-checker caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Profiling output (e.g. python -m cProfile -o out.prof)
+*.prof
+*.lprof
+
+# =============================================================================
+# Machine learning artifacts (too large for git, reproducible from code)
+# =============================================================================
+# Datasets and preprocessed token streams
+data/
+datasets/
+*.bin
+*.npy
+*.npz
+*.arrow
+*.parquet
+
+# Model checkpoints and weights
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+
+# Training logs and experiment tracking
+runs/
+logs/
+wandb/
+mlruns/
+lightning_logs/
+*.log
+
+# Hugging Face cache, if used later
+.cache/
+
+# =============================================================================
+# Editors and operating systems
+# =============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =============================================================================
+# Local configuration and secrets
+# =============================================================================
+.env
+.env.*
+!.env.example

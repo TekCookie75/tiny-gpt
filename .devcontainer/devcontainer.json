@@ -1,0 +1,28 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/go
+{
+	"name": "py-dev",
+	"dockerComposeFile": "docker-compose.yml",
+    "service": "devcontainer",
+	"remoteUser": "developer",
+    "workspaceFolder": "/workspaces/content",
+    "shutdownAction": "stopCompose",
+	// customization
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-python.mypy-type-checker",
+				"Continue.continue"
+			],
+			"settings": {
+				"workbench.colorTheme": "Solarized Dark",
+				"python.defaultInterpreterPath": "/usr/local/bin/python",
+				"terminal.integrated.defaultProfile.linux": "bash",
+				"continue.telemetryEnabled": false
+			}
+		}
+	},
+  	"postStartCommand": "mkdir -p /home/developer/.continue && cp /tmp/continue-config.yaml /home/developer/.continue/config.yaml && chown -R developer:developer /home/developer/.continue"
+  	// "postCreateCommand": "pip install -r requirements.txt || true"
+}

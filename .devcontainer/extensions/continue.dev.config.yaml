@@ -1,0 +1,16 @@
+name: Local LMStudio Agent
+version: 1.0.0
+schema: v1
+
+models:
+  - name: LMStudioLocal
+    provider: openai
+    model: "qwen/qwen3-coder-30b"
+    apiBase: http://host.docker.internal:1234/v1
+    apiKey: "dummy"
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+      - embed
